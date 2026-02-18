@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Smartphone, Laptop, Code, Wifi, GraduationCap, ArrowRight } from "lucide-react";
 
 const services = [
@@ -5,35 +6,35 @@ const services = [
     icon: Smartphone,
     title: "Phone Repairs",
     description: "Screen replacements, battery swaps, charging port fixes, water damage recovery for all major brands.",
-    href: "#",
+    href: "/phone-repairs",
     color: "bg-blue-50 text-primary",
   },
   {
     icon: Laptop,
     title: "Laptop Repairs",
     description: "Hardware upgrades, screen fixes, keyboard replacements, SSD upgrades, and full diagnostics.",
-    href: "#",
+    href: "/tech-services",
     color: "bg-orange-50 text-accent",
   },
   {
     icon: Code,
     title: "Software Services",
     description: "Virus removal, OS installation, data recovery, cloud backup setup, and software troubleshooting.",
-    href: "#",
+    href: "/tech-services",
     color: "bg-blue-50 text-primary",
   },
   {
     icon: Wifi,
     title: "Internet Setup",
     description: "Home and office Wi-Fi installation, network optimization, router configuration, and ISP troubleshooting.",
-    href: "#",
+    href: "/tech-services",
     color: "bg-orange-50 text-accent",
   },
   {
     icon: GraduationCap,
     title: "Digital Skills Training",
     description: "Workshops on smartphone basics, computer skills, internet safety, and digital literacy for all ages.",
-    href: "#training",
+    href: "/training",
     color: "bg-blue-50 text-primary",
   },
 ];
@@ -76,12 +77,12 @@ const ServiceGrid = () => {
               <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-5">
                 {service.description}
               </p>
-              <a
-                href={service.href}
+              <Link
+                to={service.href}
                 className="inline-flex items-center gap-1.5 text-primary font-semibold text-sm group-hover:gap-2.5 transition-all font-button"
               >
                 Learn More <ArrowRight size={15} />
-              </a>
+              </Link>
             </div>
           ))}
         </div>

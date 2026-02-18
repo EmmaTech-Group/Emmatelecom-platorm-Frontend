@@ -1,46 +1,47 @@
 import { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import {
   Menu, X, ChevronDown, User, MessageCircle, Facebook,
-  MapPin, Wrench, Phone, Smartphone, Laptop, Code,
-  Wifi, GraduationCap, Shield, HardDrive, BookOpen,
+  MapPin, Wrench, Phone, Smartphone, Laptop,
+  GraduationCap, BookOpen,
 } from "lucide-react";
 
 const navItems = [
   {
     label: "Phone Repairs",
-    href: "#services",
+    href: "/phone-repairs",
     icon: Smartphone,
     dropdown: [
-      { label: "Screen Replacement", href: "#", desc: "Cracked or shattered screens" },
-      { label: "Battery Replacement", href: "#", desc: "Restore full battery life" },
-      { label: "Charging Port Repair", href: "#", desc: "Fix loose or broken ports" },
-      { label: "Water Damage Repair", href: "#", desc: "Restore water-damaged devices" },
-      { label: "Camera Repair", href: "#", desc: "Front & rear camera fixes" },
-      { label: "Speaker & Mic Repair", href: "#", desc: "Audio restoration" },
+      { label: "Screen Replacement", href: "/phone-repairs", desc: "Cracked or shattered screens" },
+      { label: "Battery Replacement", href: "/phone-repairs", desc: "Restore full battery life" },
+      { label: "Charging Port Repair", href: "/phone-repairs", desc: "Fix loose or broken ports" },
+      { label: "Water Damage Repair", href: "/phone-repairs", desc: "Restore water-damaged devices" },
+      { label: "Camera Repair", href: "/phone-repairs", desc: "Front & rear camera fixes" },
+      { label: "Speaker & Mic Repair", href: "/phone-repairs", desc: "Audio restoration" },
     ],
   },
   {
     label: "Tech Services",
-    href: "#services",
+    href: "/tech-services",
     icon: Laptop,
     dropdown: [
-      { label: "Laptop Repairs", href: "#", desc: "Hardware & screen repairs" },
-      { label: "Data Recovery", href: "#", desc: "Rescue lost files & data" },
-      { label: "Hardware Upgrades", href: "#", desc: "RAM, SSD, components" },
-      { label: "Virus Removal", href: "#", desc: "Clean & protect your device" },
-      { label: "Network Setup", href: "#", desc: "Wi-Fi & LAN configuration" },
-      { label: "Software Installation", href: "#", desc: "OS & application setup" },
+      { label: "Laptop Repairs", href: "/tech-services", desc: "Hardware & screen repairs" },
+      { label: "Data Recovery", href: "/tech-services", desc: "Rescue lost files & data" },
+      { label: "Hardware Upgrades", href: "/tech-services", desc: "RAM, SSD, components" },
+      { label: "Virus Removal", href: "/tech-services", desc: "Clean & protect your device" },
+      { label: "Network Setup", href: "/tech-services", desc: "Wi-Fi & LAN configuration" },
+      { label: "Software Installation", href: "/tech-services", desc: "OS & application setup" },
     ],
   },
   {
     label: "Training",
-    href: "#training",
+    href: "/training",
     icon: GraduationCap,
     dropdown: [
-      { label: "Digital Literacy", href: "#", desc: "Essential digital skills" },
-      { label: "Smartphone Skills", href: "#", desc: "Master your mobile device" },
-      { label: "Computer Basics", href: "#", desc: "Beginner-friendly computing" },
-      { label: "Internet Safety", href: "#", desc: "Browse securely online" },
+      { label: "Digital Literacy", href: "/training", desc: "Essential digital skills" },
+      { label: "Smartphone Skills", href: "/training", desc: "Master your mobile device" },
+      { label: "Computer Basics", href: "/training", desc: "Beginner-friendly computing" },
+      { label: "Internet Safety", href: "/training", desc: "Browse securely online" },
     ],
   },
 ];
@@ -60,9 +61,9 @@ const MegaDropdown = ({ items, isOpen }: DropdownProps) => {
     >
       <div className="p-2">
         {items.map((item) => (
-          <a
+          <Link
             key={item.label}
-            href={item.href}
+            to={item.href}
             className="flex flex-col px-4 py-3 rounded-xl hover:bg-secondary transition-colors group"
           >
             <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors font-button">
@@ -71,7 +72,7 @@ const MegaDropdown = ({ items, isOpen }: DropdownProps) => {
             {item.desc && (
               <span className="text-xs text-muted-foreground mt-0.5">{item.desc}</span>
             )}
-          </a>
+          </Link>
         ))}
       </div>
     </div>
@@ -158,29 +159,23 @@ const Header = () => {
         <div className="section-container flex items-center justify-between h-[68px]">
 
           {/* Logo */}
-          <a href="/" className="flex items-center gap-3 shrink-0 group">
+          <Link to="/" className="flex items-center gap-3 shrink-0 group">
             <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
               <svg width="22" height="22" viewBox="0 0 28 28" fill="none" className="text-white">
-                {/* Circuit traces */}
                 <circle cx="14" cy="14" r="4" stroke="currentColor" strokeWidth="2" />
                 <line x1="14" y1="2" x2="14" y2="8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                 <line x1="14" y1="20" x2="14" y2="26" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                 <line x1="2" y1="14" x2="8" y2="14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
                 <line x1="20" y1="14" x2="26" y2="14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                {/* Signal arcs */}
                 <path d="M19 9a7 7 0 0 1 0 10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none" />
                 <path d="M22 6a11 11 0 0 1 0 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.55" />
               </svg>
             </div>
             <div className="leading-none">
-              <span className="font-heading font-extrabold text-xl text-foreground tracking-tight">
-                Emma
-              </span>
-              <span className="font-heading font-extrabold text-xl text-primary tracking-tight ml-1">
-                Telecom
-              </span>
+              <span className="font-heading font-extrabold text-xl text-foreground tracking-tight">Emma</span>
+              <span className="font-heading font-extrabold text-xl text-primary tracking-tight ml-1">Telecom</span>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-1">
@@ -212,20 +207,20 @@ const Header = () => {
 
           {/* Desktop CTAs */}
           <div className="hidden lg:flex items-center gap-3">
-            <a
-              href="#"
+            <Link
+              to="/location"
               className="btn-outline-primary text-sm py-2 px-5 flex items-center gap-2 shrink-0"
             >
               <MapPin size={14} />
               Find Location
-            </a>
-            <a
-              href="#"
+            </Link>
+            <Link
+              to="/book-repair"
               className="btn-accent text-sm py-2 px-5 flex items-center gap-2 shrink-0"
             >
               <Wrench size={14} />
               Book a Repair
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Toggle */}
@@ -248,9 +243,9 @@ const Header = () => {
               Students &amp; Teachers get <strong>10% off</strong> repairs and accessories all school year 📚
             </span>
           </div>
-          <a href="#" className="font-semibold underline underline-offset-2 hover:text-primary-foreground/80 transition-colors font-button shrink-0">
+          <Link to="/phone-repairs" className="font-semibold underline underline-offset-2 hover:text-primary-foreground/80 transition-colors font-button shrink-0">
             Learn More →
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -289,12 +284,12 @@ const Header = () => {
 
           {/* CTA strip */}
           <div className="flex gap-2 p-4 bg-secondary border-b border-border">
-            <a href="#" className="btn-outline-primary text-xs py-2 px-3 flex-1 text-center flex items-center justify-center gap-1.5" onClick={() => setMobileOpen(false)}>
+            <Link to="/location" className="btn-outline-primary text-xs py-2 px-3 flex-1 text-center flex items-center justify-center gap-1.5" onClick={() => setMobileOpen(false)}>
               <MapPin size={13} /> Find Location
-            </a>
-            <a href="#" className="btn-accent text-xs py-2 px-3 flex-1 text-center flex items-center justify-center gap-1.5" onClick={() => setMobileOpen(false)}>
+            </Link>
+            <Link to="/book-repair" className="btn-accent text-xs py-2 px-3 flex-1 text-center flex items-center justify-center gap-1.5" onClick={() => setMobileOpen(false)}>
               <Wrench size={13} /> Book Repair
-            </a>
+            </Link>
           </div>
 
           {/* Nav items */}
@@ -317,15 +312,15 @@ const Header = () => {
                 {mobileExpanded === item.label && (
                   <div className="pb-3 pl-3 flex flex-col gap-0.5">
                     {item.dropdown.map((sub) => (
-                      <a
+                      <Link
                         key={sub.label}
-                        href={sub.href}
+                        to={sub.href}
                         className="flex flex-col px-3 py-2.5 rounded-xl hover:bg-secondary transition-colors"
                         onClick={() => setMobileOpen(false)}
                       >
                         <span className="text-sm font-medium text-foreground">{sub.label}</span>
                         {sub.desc && <span className="text-xs text-muted-foreground">{sub.desc}</span>}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 )}

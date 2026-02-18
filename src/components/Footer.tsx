@@ -1,18 +1,19 @@
 import { MessageCircle, Phone, MapPin, Facebook, Instagram, Twitter, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const quickLinks = [
-  { label: "Phone Repairs", href: "#services" },
-  { label: "Laptop Repairs", href: "#services" },
-  { label: "Software Services", href: "#services" },
-  { label: "Internet Setup", href: "#services" },
-  { label: "Training Programs", href: "#training" },
+  { label: "Phone Repairs", href: "/phone-repairs" },
+  { label: "Laptop & Tech Repairs", href: "/tech-services" },
+  { label: "Software Services", href: "/tech-services" },
+  { label: "Internet Setup", href: "/tech-services" },
+  { label: "Training Programs", href: "/training" },
 ];
 
 const companyLinks = [
-  { label: "About Us", href: "#" },
-  { label: "Contact", href: "#" },
-  { label: "Careers", href: "#" },
-  { label: "Blog", href: "#" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact", href: "/contact" },
+  { label: "Find Location", href: "/location" },
+  { label: "Book a Repair", href: "/book-repair" },
   { label: "Privacy Policy", href: "#" },
 ];
 
@@ -34,9 +35,9 @@ const Footer = () => {
               <MessageCircle size={15} />
               WhatsApp Us
             </a>
-            <a href="#" className="btn-accent text-sm py-2.5 px-5 flex items-center gap-2">
+            <Link to="/book-repair" className="btn-accent text-sm py-2.5 px-5 flex items-center gap-2">
               Book a Repair <ArrowRight size={14} />
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -92,10 +93,10 @@ const Footer = () => {
             <ul className="space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className="text-white/50 hover:text-primary text-sm transition-colors flex items-center gap-1.5 group">
+                  <Link to={link.href} className="text-white/50 hover:text-primary text-sm transition-colors flex items-center gap-1.5 group">
                     <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity -ml-3 group-hover:ml-0" />
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -109,10 +110,10 @@ const Footer = () => {
             <ul className="space-y-2.5">
               {companyLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className="text-white/50 hover:text-primary text-sm transition-colors flex items-center gap-1.5 group">
+                  <Link to={link.href} className="text-white/50 hover:text-primary text-sm transition-colors flex items-center gap-1.5 group">
                     <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity -ml-3 group-hover:ml-0" />
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
