@@ -1,75 +1,79 @@
 import { useState, useRef, useEffect } from "react";
-import { Menu, X, ChevronDown, User, MessageCircle, Facebook, MapPin, Wrench } from "lucide-react";
+import {
+  Menu, X, ChevronDown, User, MessageCircle, Facebook,
+  MapPin, Wrench, Phone, Smartphone, Laptop, Code,
+  Wifi, GraduationCap, Shield, HardDrive, BookOpen,
+} from "lucide-react";
 
 const navItems = [
   {
     label: "Phone Repairs",
     href: "#services",
+    icon: Smartphone,
     dropdown: [
-      { label: "Screen Replacement", href: "#" },
-      { label: "Battery Replacement", href: "#" },
-      { label: "Charging Port Repair", href: "#" },
-      { label: "Water Damage Repair", href: "#" },
+      { label: "Screen Replacement", href: "#", desc: "Cracked or shattered screens" },
+      { label: "Battery Replacement", href: "#", desc: "Restore full battery life" },
+      { label: "Charging Port Repair", href: "#", desc: "Fix loose or broken ports" },
+      { label: "Water Damage Repair", href: "#", desc: "Restore water-damaged devices" },
+      { label: "Camera Repair", href: "#", desc: "Front & rear camera fixes" },
+      { label: "Speaker & Mic Repair", href: "#", desc: "Audio restoration" },
     ],
   },
   {
     label: "Tech Services",
     href: "#services",
+    icon: Laptop,
     dropdown: [
-      { label: "Laptop Repairs", href: "#" },
-      { label: "Data Recovery", href: "#" },
-      { label: "Hardware Upgrades", href: "#" },
-      { label: "Virus Removal", href: "#" },
-    ],
-  },
-  {
-    label: "Software Services",
-    href: "#services",
-    dropdown: [
-      { label: "OS Installation", href: "#" },
-      { label: "Software Setup", href: "#" },
-      { label: "Cloud Backup", href: "#" },
-    ],
-  },
-  {
-    label: "Internet Setup",
-    href: "#services",
-    dropdown: [
-      { label: "WiFi Installation", href: "#" },
-      { label: "Network Troubleshooting", href: "#" },
-      { label: "Router Configuration", href: "#" },
+      { label: "Laptop Repairs", href: "#", desc: "Hardware & screen repairs" },
+      { label: "Data Recovery", href: "#", desc: "Rescue lost files & data" },
+      { label: "Hardware Upgrades", href: "#", desc: "RAM, SSD, components" },
+      { label: "Virus Removal", href: "#", desc: "Clean & protect your device" },
+      { label: "Network Setup", href: "#", desc: "Wi-Fi & LAN configuration" },
+      { label: "Software Installation", href: "#", desc: "OS & application setup" },
     ],
   },
   {
     label: "Training",
     href: "#training",
+    icon: GraduationCap,
     dropdown: [
-      { label: "Digital Literacy", href: "#" },
-      { label: "Smartphone Skills", href: "#" },
-      { label: "Computer Basics", href: "#" },
+      { label: "Digital Literacy", href: "#", desc: "Essential digital skills" },
+      { label: "Smartphone Skills", href: "#", desc: "Master your mobile device" },
+      { label: "Computer Basics", href: "#", desc: "Beginner-friendly computing" },
+      { label: "Internet Safety", href: "#", desc: "Browse securely online" },
     ],
   },
 ];
 
-const DropdownMenu = ({
-  items,
-  isOpen,
-}: {
-  items: { label: string; href: string }[];
+interface DropdownProps {
+  items: { label: string; href: string; desc?: string }[];
   isOpen: boolean;
-}) => {
-  if (!isOpen) return null;
+}
+
+const MegaDropdown = ({ items, isOpen }: DropdownProps) => {
   return (
-    <div className="absolute top-full left-0 mt-1 w-56 bg-card border border-border rounded-xl shadow-xl z-50 py-2 animate-in fade-in slide-in-from-top-2 duration-200">
-      {items.map((item) => (
-        <a
-          key={item.label}
-          href={item.href}
-          className="block px-4 py-2.5 text-sm text-foreground/80 hover:text-primary hover:bg-secondary transition-colors"
-        >
-          {item.label}
-        </a>
-      ))}
+    <div
+      className={`absolute top-full left-1/2 -translate-x-1/2 mt-0 w-80 bg-white border border-border rounded-2xl shadow-2xl z-[200] overflow-hidden transition-all duration-200 ${
+        isOpen ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 -translate-y-2 pointer-events-none"
+      }`}
+      style={{ boxShadow: "0 20px 60px -10px rgba(0,0,0,0.18)" }}
+    >
+      <div className="p-2">
+        {items.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            className="flex flex-col px-4 py-3 rounded-xl hover:bg-secondary transition-colors group"
+          >
+            <span className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors font-button">
+              {item.label}
+            </span>
+            {item.desc && (
+              <span className="text-xs text-muted-foreground mt-0.5">{item.desc}</span>
+            )}
+          </a>
+        ))}
+      </div>
     </div>
   );
 };
@@ -78,175 +82,274 @@ const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
-  const navRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const handleMouseEnter = (label: string) => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setOpenDropdown(label);
+  };
+
+  const handleMouseLeave = () => {
+    timeoutRef.current = setTimeout(() => setOpenDropdown(null), 120);
+  };
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
         setOpenDropdown(null);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
   }, []);
 
   return (
-    <>
-      {/* Top utility bar */}
-      <div className="bg-foreground text-background text-xs py-1.5 hidden lg:block">
-        <div className="section-container flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <a href="#" className="flex items-center gap-1 hover:text-accent transition-colors">
-              <MapPin size={12} />
-              <span>Find a Location</span>
+    <div className="sticky top-0 z-[100]" ref={headerRef}>
+      {/* ── Top utility bar ── */}
+      <div className="bg-foreground text-primary-foreground/80 text-xs hidden lg:block">
+        <div className="section-container flex items-center justify-between h-9">
+          <div className="flex items-center gap-5">
+            <a href="tel:+237600000000" className="flex items-center gap-1.5 hover:text-accent transition-colors">
+              <Phone size={11} />
+              +237 600 000 000
             </a>
-            <span className="text-background/40">|</span>
-            <span className="text-background/70">📞 +233 XX XXX XXXX</span>
+            <span className="text-primary-foreground/20">|</span>
+            <a href="#" className="flex items-center gap-1.5 hover:text-accent transition-colors">
+              <MapPin size={11} />
+              Find a Location
+            </a>
           </div>
-          <div className="flex items-center gap-4">
-            <a href="#" className="hover:text-accent transition-colors flex items-center gap-1" aria-label="WhatsApp">
-              <MessageCircle size={14} />
-              <span>WhatsApp</span>
+          <div className="flex items-center gap-5">
+            <a
+              href="https://wa.me/237600000000"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 hover:text-accent transition-colors"
+              aria-label="WhatsApp"
+            >
+              <MessageCircle size={12} />
+              WhatsApp
             </a>
-            <a href="#" className="hover:text-accent transition-colors flex items-center gap-1" aria-label="Facebook">
-              <Facebook size={14} />
-              <span>Facebook</span>
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-1.5 hover:text-accent transition-colors"
+              aria-label="Facebook"
+            >
+              <Facebook size={12} />
+              Facebook
             </a>
-            <a href="#" className="hover:text-accent transition-colors flex items-center gap-1" aria-label="Account">
-              <User size={14} />
-              <span>My Account</span>
+            <span className="text-primary-foreground/20">|</span>
+            <a href="#" className="flex items-center gap-1.5 hover:text-accent transition-colors" aria-label="My Account">
+              <User size={12} />
+              My Account
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main header */}
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border shadow-sm">
-        <div className="section-container flex items-center justify-between h-16 lg:h-[72px]">
+      {/* ── Main header ── */}
+      <header className="bg-background border-b border-border shadow-sm">
+        <div className="section-container flex items-center justify-between h-[68px]">
+
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2.5 shrink-0">
-            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-md">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" className="text-primary-foreground">
-                <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
-                <path d="M12 2v4M12 18v4M2 12h4M18 12h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                <path d="M16 8c2 2 2 6 0 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                <path d="M19 5c4 4 4 10 0 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <a href="/" className="flex items-center gap-3 shrink-0 group">
+            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
+              <svg width="22" height="22" viewBox="0 0 28 28" fill="none" className="text-white">
+                {/* Circuit traces */}
+                <circle cx="14" cy="14" r="4" stroke="currentColor" strokeWidth="2" />
+                <line x1="14" y1="2" x2="14" y2="8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <line x1="14" y1="20" x2="14" y2="26" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <line x1="2" y1="14" x2="8" y2="14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <line x1="20" y1="14" x2="26" y2="14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                {/* Signal arcs */}
+                <path d="M19 9a7 7 0 0 1 0 10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+                <path d="M22 6a11 11 0 0 1 0 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.55" />
               </svg>
             </div>
-            <span className="font-heading font-bold text-lg lg:text-xl text-foreground">
-              Emma <span className="text-primary">Telecom</span>
-            </span>
+            <div className="leading-none">
+              <span className="font-heading font-extrabold text-xl text-foreground tracking-tight">
+                Emma
+              </span>
+              <span className="font-heading font-extrabold text-xl text-primary tracking-tight ml-1">
+                Telecom
+              </span>
+            </div>
           </a>
 
           {/* Desktop Nav */}
-          <nav ref={navRef} className="hidden lg:flex items-center gap-0.5">
+          <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => (
-              <div key={item.label} className="relative">
+              <div
+                key={item.label}
+                className="relative"
+                onMouseEnter={() => handleMouseEnter(item.label)}
+                onMouseLeave={handleMouseLeave}
+              >
                 <button
-                  className="px-3 py-2 text-sm font-medium text-foreground/80 hover:text-primary transition-colors rounded-lg hover:bg-secondary flex items-center gap-1"
-                  onMouseEnter={() => setOpenDropdown(item.label)}
-                  onMouseLeave={() => setOpenDropdown(null)}
-                  onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
+                  className={`flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-150 font-button ${
+                    openDropdown === item.label
+                      ? "text-primary bg-secondary"
+                      : "text-foreground/75 hover:text-primary hover:bg-secondary"
+                  }`}
                 >
                   {item.label}
                   <ChevronDown
-                    size={14}
-                    className={`opacity-60 transition-transform duration-200 ${openDropdown === item.label ? "rotate-180" : ""}`}
+                    size={13}
+                    className={`transition-transform duration-200 ${openDropdown === item.label ? "rotate-180 text-primary" : "opacity-50"}`}
                   />
                 </button>
-                <div
-                  onMouseEnter={() => setOpenDropdown(item.label)}
-                  onMouseLeave={() => setOpenDropdown(null)}
-                >
-                  <DropdownMenu items={item.dropdown} isOpen={openDropdown === item.label} />
-                </div>
+
+                <MegaDropdown items={item.dropdown} isOpen={openDropdown === item.label} />
               </div>
             ))}
           </nav>
 
           {/* Desktop CTAs */}
           <div className="hidden lg:flex items-center gap-3">
-            <a href="#" className="btn-outline-primary text-sm py-2 px-5 flex items-center gap-1.5">
-              <MapPin size={15} />
-              Find Your Location
+            <a
+              href="#"
+              className="btn-outline-primary text-sm py-2 px-5 flex items-center gap-2 shrink-0"
+            >
+              <MapPin size={14} />
+              Find Location
             </a>
-            <a href="#" className="btn-accent text-sm py-2 px-5 flex items-center gap-1.5">
-              <Wrench size={15} />
+            <a
+              href="#"
+              className="btn-accent text-sm py-2 px-5 flex items-center gap-2 shrink-0"
+            >
+              <Wrench size={14} />
               Book a Repair
             </a>
           </div>
 
           {/* Mobile Toggle */}
           <button
-            className="lg:hidden p-2 text-foreground"
+            className="lg:hidden p-2 rounded-lg text-foreground hover:bg-secondary transition-colors"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
-            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
-
-        {/* Mobile Menu */}
-        {mobileOpen && (
-          <div className="lg:hidden bg-background border-t border-border max-h-[80vh] overflow-y-auto">
-            <nav className="section-container py-4 flex flex-col gap-1">
-              {navItems.map((item) => (
-                <div key={item.label}>
-                  <button
-                    className="w-full flex items-center justify-between px-3 py-3 text-sm font-medium text-foreground/80 hover:text-primary hover:bg-secondary rounded-lg transition-colors"
-                    onClick={() => setMobileExpanded(mobileExpanded === item.label ? null : item.label)}
-                  >
-                    {item.label}
-                    <ChevronDown
-                      size={16}
-                      className={`opacity-60 transition-transform duration-200 ${mobileExpanded === item.label ? "rotate-180" : ""}`}
-                    />
-                  </button>
-                  {mobileExpanded === item.label && (
-                    <div className="pl-4 pb-2 flex flex-col gap-0.5">
-                      {item.dropdown.map((sub) => (
-                        <a
-                          key={sub.label}
-                          href={sub.href}
-                          className="px-3 py-2 text-sm text-muted-foreground hover:text-primary hover:bg-secondary rounded-lg transition-colors"
-                          onClick={() => setMobileOpen(false)}
-                        >
-                          {sub.label}
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              {/* Mobile social links */}
-              <div className="flex items-center gap-4 px-3 py-3 border-t border-border mt-2">
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors" aria-label="WhatsApp">
-                  <MessageCircle size={20} />
-                </a>
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Facebook">
-                  <Facebook size={20} />
-                </a>
-                <a href="#" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Account">
-                  <User size={20} />
-                </a>
-              </div>
-
-              <div className="flex flex-col gap-2 pt-2 border-t border-border">
-                <a href="#" className="btn-outline-primary text-sm text-center flex items-center justify-center gap-1.5">
-                  <MapPin size={15} />
-                  Find Your Location
-                </a>
-                <a href="#" className="btn-accent text-sm text-center flex items-center justify-center gap-1.5">
-                  <Wrench size={15} />
-                  Book a Repair
-                </a>
-              </div>
-            </nav>
-          </div>
-        )}
       </header>
-    </>
+
+      {/* ── Promo Banner ── */}
+      <div className="bg-primary text-primary-foreground hidden sm:block">
+        <div className="section-container flex items-center justify-between h-9 text-xs">
+          <div className="flex items-center gap-2">
+            <BookOpen size={13} />
+            <span className="font-medium">
+              Students &amp; Teachers get <strong>10% off</strong> repairs and accessories all school year 📚
+            </span>
+          </div>
+          <a href="#" className="font-semibold underline underline-offset-2 hover:text-primary-foreground/80 transition-colors font-button shrink-0">
+            Learn More →
+          </a>
+        </div>
+      </div>
+
+      {/* ── Mobile Menu ── */}
+      <div
+        className={`lg:hidden fixed inset-0 z-[150] transition-all duration-300 ${mobileOpen ? "pointer-events-auto" : "pointer-events-none"}`}
+      >
+        {/* Backdrop */}
+        <div
+          className={`absolute inset-0 bg-foreground/50 transition-opacity duration-300 ${mobileOpen ? "opacity-100" : "opacity-0"}`}
+          onClick={() => setMobileOpen(false)}
+        />
+        {/* Drawer */}
+        <div
+          className={`absolute top-0 left-0 w-[85%] max-w-sm h-full bg-background shadow-2xl overflow-y-auto transform transition-transform duration-300 ${
+            mobileOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          {/* Drawer Header */}
+          <div className="flex items-center justify-between p-4 border-b border-border bg-foreground">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+                <svg width="16" height="16" viewBox="0 0 28 28" fill="none" className="text-white">
+                  <circle cx="14" cy="14" r="4" stroke="currentColor" strokeWidth="2" />
+                  <line x1="14" y1="2" x2="14" y2="8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <line x1="14" y1="20" x2="14" y2="26" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <path d="M19 9a7 7 0 0 1 0 10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+                </svg>
+              </div>
+              <span className="font-heading font-bold text-primary-foreground">Emma <span className="text-primary">Telecom</span></span>
+            </div>
+            <button onClick={() => setMobileOpen(false)} className="p-1.5 text-primary-foreground/60 hover:text-primary-foreground transition-colors rounded-lg">
+              <X size={20} />
+            </button>
+          </div>
+
+          {/* CTA strip */}
+          <div className="flex gap-2 p-4 bg-secondary border-b border-border">
+            <a href="#" className="btn-outline-primary text-xs py-2 px-3 flex-1 text-center flex items-center justify-center gap-1.5" onClick={() => setMobileOpen(false)}>
+              <MapPin size={13} /> Find Location
+            </a>
+            <a href="#" className="btn-accent text-xs py-2 px-3 flex-1 text-center flex items-center justify-center gap-1.5" onClick={() => setMobileOpen(false)}>
+              <Wrench size={13} /> Book Repair
+            </a>
+          </div>
+
+          {/* Nav items */}
+          <nav className="p-3">
+            {navItems.map((item) => (
+              <div key={item.label} className="border-b border-border last:border-0">
+                <button
+                  className="w-full flex items-center justify-between px-3 py-4 text-sm font-semibold text-foreground hover:text-primary transition-colors font-button"
+                  onClick={() => setMobileExpanded(mobileExpanded === item.label ? null : item.label)}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <item.icon size={16} className="text-primary" />
+                    {item.label}
+                  </div>
+                  <ChevronDown
+                    size={15}
+                    className={`text-muted-foreground transition-transform duration-200 ${mobileExpanded === item.label ? "rotate-180 text-primary" : ""}`}
+                  />
+                </button>
+                {mobileExpanded === item.label && (
+                  <div className="pb-3 pl-3 flex flex-col gap-0.5">
+                    {item.dropdown.map((sub) => (
+                      <a
+                        key={sub.label}
+                        href={sub.href}
+                        className="flex flex-col px-3 py-2.5 rounded-xl hover:bg-secondary transition-colors"
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        <span className="text-sm font-medium text-foreground">{sub.label}</span>
+                        {sub.desc && <span className="text-xs text-muted-foreground">{sub.desc}</span>}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </nav>
+
+          {/* Social strip */}
+          <div className="p-4 border-t border-border mt-auto">
+            <p className="text-xs text-muted-foreground mb-3 uppercase tracking-wider font-semibold">Connect with us</p>
+            <div className="flex gap-3">
+              <a href="https://wa.me/237600000000" target="_blank" rel="noreferrer"
+                className="flex items-center gap-2 text-sm text-foreground/70 hover:text-primary transition-colors">
+                <MessageCircle size={18} className="text-primary" /> WhatsApp
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noreferrer"
+                className="flex items-center gap-2 text-sm text-foreground/70 hover:text-primary transition-colors">
+                <Facebook size={18} className="text-primary" /> Facebook
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 
