@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { GraduationCap, CheckCircle2, ArrowRight } from "lucide-react";
 
 const courses = [
@@ -33,12 +34,12 @@ const TrainingSection = () => {
               empower individuals, students, and professionals to thrive in the digital world.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="#" className="btn-accent text-sm py-3 px-7 flex items-center gap-2 shadow-xl shadow-accent/20">
+              <Link to="/training" className="btn-accent text-sm py-3 px-7 flex items-center gap-2 shadow-xl shadow-accent/20">
                 Join a Workshop <ArrowRight size={15} />
-              </a>
-              <a href="#" className="border-2 border-white/25 text-white hover:bg-white/10 transition-all rounded-full text-sm py-3 px-7 font-button font-medium">
+              </Link>
+              <Link to="/contact" className="border-2 border-white/25 text-white hover:bg-white/10 transition-all rounded-full text-sm py-3 px-7 font-button font-medium">
                 View Schedule
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -64,9 +65,9 @@ const TrainingSection = () => {
                 <p className="text-white text-sm font-semibold">Next workshop starts soon</p>
                 <p className="text-white/50 text-xs">Limited seats available</p>
               </div>
-              <a href="#" className="ml-auto btn-primary text-xs py-2 px-4 shrink-0">
+              <Link to="/book-repair" className="ml-auto btn-primary text-xs py-2 px-4 shrink-0">
                 Reserve Spot
-              </a>
+              </Link>
             </div>
           </div>
         </div>

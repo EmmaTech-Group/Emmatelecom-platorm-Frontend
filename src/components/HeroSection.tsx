@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-technician.jpg";
 import { Wrench, MapPin, CheckCircle2, Clock, ShieldCheck, Star } from "lucide-react";
 
@@ -41,10 +42,10 @@ const HeroSection = () => {
           </p>
 
           <div className="flex flex-wrap gap-3 mb-10">
-            <a href="#" className="btn-accent text-sm py-3 px-7 flex items-center gap-2 shadow-xl shadow-accent/20">
+            <Link to="/book-repair" className="btn-accent text-sm py-3 px-7 flex items-center gap-2 shadow-xl shadow-accent/20">
               <Wrench size={16} />
               Book a Repair
-            </a>
+            </Link>
             <a
               href="#services"
               className="border-2 border-white/40 text-white hover:bg-white/10 transition-all rounded-full text-sm py-3 px-7 flex items-center gap-2 font-button font-medium"
